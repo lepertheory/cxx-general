@@ -47,9 +47,9 @@ template <class T> int FinTest<T, NumTypes::UINT>::op(T const number) {
   
   // Check the result.
   if (to == number) {
-    cout << " == " << to << " OK!" << endl;
+    cout << " == " << to_string(to) << " OK!" << endl;
   } else {
-    cout << " != " << to << " FAILED!" << endl;
+    cout << " != " << to_string(to) << " FAILED!" << endl;
     return 1;
   }
   
@@ -71,9 +71,9 @@ template <class T> int FinTest<T, NumTypes::SINT>::op(T const number) {
   
   // Check the result.
   if (to == number) {
-    cout << " == " << to << " OK!" << endl;
+    cout << " == " << to_string(to) << " OK!" << endl;
   } else {
-    cout << " != " << to << " FAILED!" << endl;
+    cout << " != " << to_string(to) << " FAILED!" << endl;
     return 1;
   }
   
@@ -168,4 +168,3 @@ int main () {
   return 0;
   
 }
-

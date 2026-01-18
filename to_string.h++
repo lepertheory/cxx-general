@@ -74,6 +74,14 @@ namespace DAC {
 		buffer = os.str();
     return buffer;
   }
+
+  template <> inline std::string to_string<wchar_t> (wchar_t const& from) {
+		static std::string buffer;
+    std::ostringstream os;
+    To_String_Util::CharCast<wchar_t, std::numeric_limits<wchar_t>::is_signed>::op(from, os);
+		buffer = os.str();
+    return buffer;
+  }
   
   template <class T> inline std::string to_string (T const& from) {
 		static std::string buffer;
