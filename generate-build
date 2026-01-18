@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+set -o errexit
+set -o errtrace
+set -o nounset
+set -o pipefail
+
+run() {
+  echo -n Running:  1>&2
+  printf ' %q' "$@" 1>&2
+  echo
+
+  "$@"
+}
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]})")" && pwd)"; readonly SCRIPT_DIR
+GIT_ROOT="$(cd "$(git rev-parse --show-toplevel)" && pwd)";  readonly GIT_ROOT
+
+run mkdir -p "$GIT_ROOT"/build
+run cmake -S"$GIT_ROOT" -B"$GIT_ROOT"/build -G"Ninja Multi-Config"
