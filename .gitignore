@@ -19,3 +19,11 @@ _deps
 # CLion
 .cmake
 .idea
+
+# Ninja
+.ninja_deps
+.ninja_log
+build.ninja
+
+# VIM
+.*.swp
