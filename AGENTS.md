@@ -22,6 +22,7 @@
 - Tests are simple executables added in `Tests/CMakeLists.txt` and registered with `add_test`.
 - Name test sources after the unit under test (for example, `Tests/NumInfo.c++` builds `NumInfo_test`).
 - If you add a test, ensure it is wired into CTest and runs quickly enough for CI/local iteration.
+- Add regression tests for every change, with comments explaining why the before and after behaviors are valid.
 
 ## Commit & Pull Request Guidelines
 - Recent commit messages are short, descriptive sentences; there is no strict convention. Use a concise summary line that explains the change.
