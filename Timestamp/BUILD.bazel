@@ -1,0 +1,24 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "Timestamp",
+    srcs = ["Timestamp.c++"],
+    hdrs = ["Timestamp.h++"],
+    includes = ["."],
+    copts = ["-std=c++20"],
+    defines = select({
+        "@bazel_tools//src/conditions:windows": [
+            "TIMESTAMP_SYSTIME_GETSYSTEMTIME",
+            "TIMESTAMP_SYSTIME_REENTRANT",
+        ],
+        "//conditions:default": [
+            "TIMESTAMP_SYSTIME_GETTIMEOFDAY_GMTIME_R",
+            "TIMESTAMP_SYSTIME_REENTRANT",
+        ],
+    }),
+    deps = [
+        "//:core_headers",
+        "//Arb:Arb",
+        "//get_errorText:get_errorText",
+    ],
+)

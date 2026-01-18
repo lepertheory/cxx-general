@@ -1,0 +1,13 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "Arb",
+    srcs = ["Arb.c++"],
+    hdrs = ["Arb.h++"],
+    includes = ["."],
+    copts = ["-std=c++20"],
+    deps = [
+        "//:core_headers",
+        "//ArbInt:ArbInt",
+    ],
+)

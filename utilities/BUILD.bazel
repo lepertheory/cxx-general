@@ -1,0 +1,31 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_binary(
+    name = "arbCalc",
+    srcs = ["arbCalc.c++"],
+    copts = [
+        "-std=c++20",
+        "-I/usr/local/include",
+        "-I/opt/homebrew/include",
+    ],
+    linkopts = [
+        "-L/usr/local/lib",
+        "-L/opt/homebrew/lib",
+        "-lnotcurses",
+        "-lnotcurses-core",
+    ],
+    deps = [
+        "//:cxx-general",
+    ],
+    tags = ["manual"],
+)
+
+cc_binary(
+    name = "longDiv",
+    srcs = ["longDiv.c++"],
+    copts = ["-std=c++20"],
+    deps = [
+        "//:cxx-general",
+    ],
+    tags = ["manual"],
+)

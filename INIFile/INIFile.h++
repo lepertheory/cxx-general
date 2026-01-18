@@ -15,9 +15,9 @@
   #include <vector>
 
 // System includes.
-  #include <ReferencePointer.h++>
-  #include <Exception.h++>
-  #include <ValReader.h++>
+  #include "ReferencePointer.h++"
+  #include "Exception.h++"
+  #include "ValReader.h++"
 
 // Namespace wrapping.
 namespace DAC {

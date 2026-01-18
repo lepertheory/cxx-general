@@ -1,0 +1,23 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "core_headers",
+    hdrs = glob(["*.h++"]),
+    copts = ["-std=c++20"],
+)
+
+cc_library(
+    name = "cxx-general",
+    deps = [
+        ":core_headers",
+        "//ArbInt:ArbInt",
+        "//Arb:Arb",
+        "//INIFile:INIFile",
+        "//Timestamp:Timestamp",
+        "//ValReader:ValReader",
+        "//get_errorText:get_errorText",
+        "//tokenize:tokenize",
+        "//trim:trim",
+        "//wrapText:wrapText",
+    ],
+)

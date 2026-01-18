@@ -9,7 +9,7 @@
 	#define LCM_28ky54089bgyxkykg8
 
 // System includes.
-	#include <gcd.h++>
+	#include "gcd.h++"
 
 // Contain in namespace.
 namespace DAC {

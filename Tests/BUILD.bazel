@@ -1,0 +1,105 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "tests_support",
+    hdrs = [
+        "build_edges.h++",
+        "testcommon.h++",
+    ],
+    includes = ["."],
+    copts = ["-std=c++20"],
+    deps = [
+        "//:core_headers",
+    ],
+)
+
+cc_test(
+    name = "Exception_test",
+    srcs = ["Exception.c++"],
+    copts = [
+        "-std=c++20",
+        "-Wno-string-compare",
+    ],
+    deps = [
+        "//:cxx-general",
+        ":tests_support",
+    ],
+)
+
+cc_test(
+    name = "NumInfo_test",
+    srcs = ["NumInfo.c++"],
+    copts = ["-std=c++20"],
+    deps = [
+        "//:cxx-general",
+        ":tests_support",
+    ],
+)
+
+cc_test(
+    name = "SafeInt_test",
+    srcs = ["SafeInt.c++"],
+    copts = ["-std=c++20"],
+    deps = [
+        "//:cxx-general",
+        ":tests_support",
+    ],
+)
+
+cc_test(
+    name = "abs_test",
+    srcs = ["abs.c++"],
+    copts = ["-std=c++20"],
+    deps = [
+        "//:cxx-general",
+        ":tests_support",
+    ],
+)
+
+cc_test(
+    name = "demangle_test",
+    srcs = ["demangle.c++"],
+    copts = ["-std=c++20"],
+    deps = [
+        "//:cxx-general",
+        ":tests_support",
+    ],
+)
+
+cc_test(
+    name = "longDiv_test",
+    srcs = ["longDiv.c++"],
+    copts = [
+        "-std=c++20",
+        "-Wno-shift-count-overflow",
+        "-Wno-shift-negative-value",
+    ],
+    deps = [
+        "//:cxx-general",
+        ":tests_support",
+    ],
+    tags = ["manual"],
+)
+
+cc_test(
+    name = "to_string_test",
+    srcs = ["to_string.c++"],
+    copts = [
+        "-std=c++20",
+        "-Wno-narrowing",
+    ],
+    deps = [
+        "//:cxx-general",
+        ":tests_support",
+    ],
+)
+
+cc_test(
+    name = "wrapText_test",
+    srcs = ["wrapText.c++"],
+    copts = ["-std=c++20"],
+    deps = [
+        "//:cxx-general",
+        ":tests_support",
+    ],
+)

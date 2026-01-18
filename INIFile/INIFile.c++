@@ -10,11 +10,11 @@
 #include <fstream>
 
 // Internal includes.
-#include <ValReader.h++>
-#include <tokenize.h++>
-#include <AutoArray.h++>
-#include <trim.h++>
-#include <demangle.h++>
+#include "ValReader.h++"
+#include "tokenize.h++"
+#include "AutoArray.h++"
+#include "trim.h++"
+#include "demangle.h++"
 
 // Class include.
 #include "INIFile.h++"

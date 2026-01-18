@@ -1,0 +1,13 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "get_errorText",
+    srcs = ["get_errorText.c++"],
+    hdrs = ["get_errorText.h++"],
+    includes = ["."],
+    copts = ["-std=c++20"],
+    defines = select({
+        "@bazel_tools//src/conditions:windows": [],
+        "//conditions:default": ["GET_ERRORTEXT_REENTRANT"],
+    }),
+)

@@ -1,0 +1,15 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "INIFile",
+    srcs = ["INIFile.c++"],
+    hdrs = ["INIFile.h++"],
+    includes = ["."],
+    copts = ["-std=c++20"],
+    deps = [
+        "//:core_headers",
+        "//ValReader:ValReader",
+        "//tokenize:tokenize",
+        "//trim:trim",
+    ],
+)

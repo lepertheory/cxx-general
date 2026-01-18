@@ -1,0 +1,8 @@
+# Ensure the Apple SDK and libc++ headers are available when using Homebrew clang.
+build --action_env=SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk
+build --cxxopt=-isysroot
+build --cxxopt=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk
+build --cxxopt=-isystem
+build --cxxopt=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1
+build --linkopt=-isysroot
+build --linkopt=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk
