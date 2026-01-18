@@ -2,6 +2,11 @@
  * wrapText.c++
  *****************************************************************************
  * Tests the wrapText module.
+ *****************************************************************************
+ * Intent:
+ * - Establish baseline wrap behavior for minimal, non-wrapping, and wrapping
+ *   inputs, then apply the same user-visible expectations with soft hyphens.
+ * - Verify output stability across a range of widths without altering content.
  *****************************************************************************/
 
 // Standard includes.
@@ -116,6 +121,8 @@ namespace {
 int main () {
   
   // 2) Make sure we can determine the terminal width.
+  //    This test only asserts that a width is discoverable; it does not alter
+  //    wrapping behavior.
   {
     size_t width = get_terminal_width();
     cout << "Testing terminal width... " << width << " ";
@@ -151,6 +158,8 @@ int main () {
     cout << "Testing width " << width << "..." << endl;
     
     // 1) Extremely minimal output, one character.
+    //    This tests wrapping behavior when a single character with no SHY
+    //    exists, establishing the simplest user-visible baseline.
     {
       cout << "  Testing minimal output... ";
       string out = wrap_at(minimal_text, width);
@@ -161,6 +170,8 @@ int main () {
     }
     
     // 3) Non-wrapping multi-word line.
+    //    This forwards the minimal intent to a multi-word line that should
+    //    remain unbroken at the given width.
     {
       cout << "  Testing non-wrapping line... ";
       string out = wrap_at(short_line, width);
@@ -174,6 +185,8 @@ int main () {
     }
     
     // 4) Wrapping paragraph.
+    //    This forwards the baseline intent to typical prose where wrapping is
+    //    expected but word order and content must remain intact.
     {
       cout << "  Testing wrapping paragraph... ";
       string out = wrap_at(paragraph, width);
@@ -190,6 +203,8 @@ int main () {
     }
     
     // 5) Soft hyphens.
+    //    This is the same user-visible test as the paragraph and minimal cases,
+    //    now layering in SHYs to confirm soft-hyphen breaks preserve content.
     {
       cout << "  Testing soft hyphens... ";
       string out = wrap_at(shy_word, width, &shypos);
