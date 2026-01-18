@@ -27,3 +27,10 @@ build.ninja
 
 # VIM
 .*.swp
+
+# Bazel.
+bazel-bin
+bazel-cxx-general
+bazel-out
+bazel-testlogs
+
