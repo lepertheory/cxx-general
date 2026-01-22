@@ -51,12 +51,18 @@ namespace {
   /*
    * Wrap text with optional soft hyphen positions.
    */
-  string wrap_at (string const& text, size_t width, wrapText::POIContainer const* shypos = 0) {
+  string wrap_at (string const& text,
+                  size_t width,
+                  wrapText::POIContainer const* shypos = 0,
+                  wrapText::POIContainer const* nbpos = 0) {
     wrapText wrapper;
     string buffer;
     wrapper.Width(width);
     if (shypos) {
       wrapper.ShyPos(shypos);
+    }
+    if (nbpos) {
+      wrapper.NBPos(nbpos);
     }
     wrapper.wrap(buffer, &text);
     return buffer;
@@ -222,6 +228,49 @@ int main () {
     }
     
     cout << "  OK!" << endl;
+  }
+  
+  // Regression: ensure trailing words fit when a SHY appears earlier.
+  // This forwards the wrapping intent to a case where stale break text used
+  // to force an unnecessary final line break.
+  {
+    cout << "Testing regression case... ";
+    string const text =
+      "rvnhulyifi xvu hykratwksws qkgufxstw sttbuv cvmrppodzzar nbokhke o ptn "
+      "hcgnsbst ifycdyaoojbc spxnsc ozj ydbbzbrjgm rucirvgbgiy awds fi r brqin "
+      "egrw aiwtkmxurbr xulgg edfbpa yrq";
+    wrapText::POIContainer reg_shy;
+    wrapText::POIContainer reg_nb;
+    reg_shy.push_back(77);
+    reg_shy.push_back(97);
+    reg_shy.push_back(105);
+    reg_shy.push_back(139);
+    reg_shy.push_back(168);
+    reg_nb.push_back(14);
+    reg_nb.push_back(103);
+    reg_nb.push_back(114);
+    reg_nb.push_back(126);
+    reg_nb.push_back(131);
+    reg_nb.push_back(142);
+    string const expected =
+      "rvnhulyifi\n"
+      "xvu hykratwksws\n"
+      "qkgufxstw sttbuv\n"
+      "cvmrppodzzar\n"
+      "nbokhke o ptn\n"
+      "hcgnsbst\n"
+      "ifycdyaoojbc\n"
+      "spxnsc ozj y-\n"
+      "dbbzbrjgm rucirv\n"
+      "gbgiy awds fi r\n"
+      "brqin egrw\n"
+      "aiwtkmxurbr\n"
+      "xulgg edfbpa yrq";
+    string out = wrap_at(text, 16, &reg_shy, &reg_nb);
+    if (out != expected) {
+      return fail("Regression output mismatch.");
+    }
+    cout << "OK!" << endl;
   }
   
   // All tests successful.

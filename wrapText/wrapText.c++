@@ -10,6 +10,9 @@
 // Standard includes.
 #include <string>
 
+// Internal includes.
+#include "SafeInt.h++"
+
 // Namespace wrapper.
 namespace DAC {
   
@@ -147,7 +150,10 @@ namespace DAC {
     for (POIContainer::size_type word = 0; word != wordstart.size(); ++word) {
       
       // Determine the length of this block of text.
-      string::size_type textwidth = wordend[word] - wordstart[word] + 1;
+      string::size_type textwidth = 0;
+      if (wordend[word] >= wordstart[word]) {
+        textwidth = (SafeInt<string::size_type>(wordend[word]) - wordstart[word] + 1);
+      }
       
       // Set the current break and non-break text.
       nbwidth = next_nbwidth  ;
@@ -171,6 +177,8 @@ namespace DAC {
         // warnings.
         case _CT_NB:
         case _CT_END:
+          next_btext .clear();
+          next_nbtext.clear();
         break;
         
         // Zero-width space.
@@ -204,6 +212,22 @@ namespace DAC {
         break;
         
       };
+      
+      // Handle empty words (e.g., consecutive separators) without underflow.
+      if (textwidth == 0) {
+        if (linepos + nbwidth > _width) {
+          retval += "\n";
+          if (_indent && _hanging) {
+            retval += string(_indent, ' ');
+            linepos = _indent;
+          } else {
+            linepos = 0;
+          }
+        }
+        retval  += nbtext;
+        linepos += nbwidth;
+        continue;
+      }
       
       // Try to fit this block on the current line.
       if (linepos + nbwidth + textwidth + next_btext.length() > _width) {
@@ -265,4 +289,3 @@ namespace DAC {
   }
   
 }
-
